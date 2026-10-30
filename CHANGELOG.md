@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.4 — 2026-10-30
+
+Acabamento para buscadores (SEO), sem mudança de comportamento.
+
+- Novos `/sitemap.xml` (a home, única página pública) e `/robots.txt` (libera o site, bloqueia `/api/` e aponta para o sitemap). Antes, `/sitemap.xml` dava 404.
+- Title novo, com o termo de busca primeiro: "Comparar preço de material escolar · KitEscola" (46 caracteres).
+- Meta description com 141 caracteres, canonical, Open Graph (`pt_BR`), cartão do Twitter e `robots: index, follow`.
+- Dados estruturados JSON-LD `WebApplication` (gratuito, pt-BR).
+- Textos centralizados em `src/lib/seo.ts`, com teste de tamanho e do conteúdo do sitemap e do robots.
+
 ## 0.9.3 — 2026-10-23
 
 Atualização de dependências, sem mudança de comportamento.

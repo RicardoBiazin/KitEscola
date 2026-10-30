@@ -90,6 +90,8 @@ Proteção (exigida por padrão, versão 0.9.0):
 
 Uso local: `KITESCOLA_LOCAL=1` desliga a proteção e os limites. O `iniciar.bat` e o e2e já definem a variável; para o `npm run dev`, ela fica em `.env.development.local`. **Nunca** coloque essa variável no `.env.local`, porque ele vai junto para a função da Netlify. Dentro da função (AWS Lambda) ela é ignorada.
 
+Buscadores (0.9.4): `/sitemap.xml` e `/robots.txt` são gerados no build por `src/app/sitemap.ts` e `src/app/robots.ts`. O title, a description, o canonical, o Open Graph e o JSON-LD (`WebApplication`) ficam em `src/lib/seo.ts`; o teste `tests/unit/seo.test.ts` confere os tamanhos (title até 60, description entre 140 e 160). Página pública nova entra em `PAGINAS_PUBLICAS`.
+
 Pendência conhecida: a CSP ainda tem `script-src 'unsafe-inline'` (o bootstrap do Next.js precisa, sem nonces). Não foi alterada nesta versão.
 
 ## Limitações

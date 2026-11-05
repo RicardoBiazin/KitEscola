@@ -108,3 +108,6 @@ A Amazon só responde a navegador real, e a Netlify não tem navegador. Por isso
 
 [MIT](LICENSE).
 
+## Código de conduta
+
+Veja [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

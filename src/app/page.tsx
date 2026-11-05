@@ -289,7 +289,8 @@ export default function Inicio() {
       <footer className="mt-16 border-t border-borda pt-4 text-xs text-suave">
         KitEscola v{VERSAO} · Preços e fretes consultados nas lojas no momento da busca; confira no site da loja antes de
         comprar. Frete “estimado” = a loja não permite calcular sem login.
-      </footer>
+      <p><a href="https://www.netlify.com" rel="noopener">This site is powered by Netlify</a> · <a href="https://github.com/RicardoBiazin/KitEscola/blob/main/CODE_OF_CONDUCT.md" rel="noopener">código de conduta</a></p>
+  </footer>
     </main>
   );
 }

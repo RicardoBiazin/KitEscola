@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5 — 2026-11-05
+
+Rodapé com o link "This site is powered by Netlify" e link para o código de conduta, exigidos pelo programa de código aberto da Netlify. Novo `CODE_OF_CONDUCT.md` na raiz.
+
 ## 0.9.4 — 2026-10-30
 
 Acabamento para buscadores (SEO), sem mudança de comportamento.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DESCRICAO, SITE_URL, TITULO, jsonLd } from "@/lib/seo";
+import { readFileSync } from "node:fs";
+import { DESCRICAO, RASTREADORES_IA, SITE_URL, TITULO, jsonLd } from "@/lib/seo";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
@@ -23,7 +24,22 @@ describe("SEO", () => {
   it("robots aponta para o sitemap e bloqueia /api/", () => {
     const r = robots();
     expect(r.sitemap).toBe("https://kitescola.biazin.com.br/sitemap.xml");
-    expect(r.rules).toMatchObject({ userAgent: "*", allow: "/", disallow: "/api/" });
+    expect((r.rules as object[])[0]).toEqual({ userAgent: "*", allow: "/", disallow: "/api/" });
+  });
+
+  it("robots libera os rastreadores de IA e bloqueia /api/ para eles também", () => {
+    const regras = robots().rules as { userAgent: string; allow: string; disallow: string }[];
+    for (const bot of RASTREADORES_IA) {
+      expect(regras).toContainEqual({ userAgent: bot, allow: "/", disallow: "/api/" });
+    }
+  });
+
+  it("llms.txt existe, tem título, resumo e aponta para a home", () => {
+    const llms = readFileSync("public/llms.txt", "utf8");
+    expect(llms.startsWith("# KitEscola")).toBe(true);
+    expect(llms).toMatch(/^> /m);
+    expect(llms).toContain(`${SITE_URL}/`);
+    expect(llms).not.toMatch(/undefined|null/);
   });
 
   it("JSON-LD é um WebApplication gratuito em pt-BR", () => {

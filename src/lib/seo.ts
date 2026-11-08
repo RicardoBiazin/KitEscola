@@ -8,6 +8,14 @@ export const TITULO = "Comparar preço de material escolar · KitEscola";
 export const DESCRICAO =
   "Informe a lista de material escolar e o CEP: o KitEscola compara preços em várias lojas, soma o frete e monta o carrinho mais barato. Grátis.";
 
+/** Rastreadores de IA liberados no robots.txt (busca e treinamento), para o site ser citado por assistentes. */
+export const RASTREADORES_IA = [
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+  "ClaudeBot", "Claude-SearchBot", "Claude-User",
+  "PerplexityBot", "Perplexity-User",
+  "Google-Extended", "Applebot-Extended", "Meta-ExternalAgent", "CCBot", "MistralAI-User",
+];
+
 /** Páginas públicas reais. Hoje o app tem só a home; as rotas /api/* não entram. */
 export const PAGINAS_PUBLICAS = ["/"];
 

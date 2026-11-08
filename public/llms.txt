@@ -1,0 +1,28 @@
+# KitEscola
+
+> Comparador de preços de material escolar. Você informa a lista da escola (digitando, colando ou enviando uma planilha), o CEP e a série; o KitEscola busca os itens em várias lojas online, confere o frete para o seu CEP e monta o carrinho mais barato, somando produto e frete. Gratuito, código aberto (MIT). Criado por Ricardo Biazin (biazin.com.br).
+
+Preços e fretes são consultados nas lojas no momento da busca. Quando a loja não permite calcular o frete sem login, o valor aparece como estimado. Confira o preço no site da loja antes de comprar.
+
+## Página principal
+
+- [KitEscola](https://kitescola.biazin.com.br/): formulário para informar a lista, o CEP e a série, com o resultado em até três opções: a mais barata, a com menos lojas e tudo em uma loja.
+
+## Recursos
+
+- Aceita a lista digitada, colada ou em planilha XLSX, XLS, ODS ou CSV.
+- Busca em todas as lojas em paralelo, com o progresso aparecendo ao vivo.
+- Confere se o produto bate com o item, como caderno de 10 matérias ou lápis de 24 cores, e entende pacotes como caixa com 12.
+- Frete real pelo CEP quando a loja calcula; estimado quando a loja exige login.
+- Sugere o kit típico por série e itens complementares.
+
+## Código e uso local
+
+- [Código-fonte no GitHub](https://github.com/RicardoBiazin/KitEscola): licença MIT, com CHANGELOG e instruções para rodar no próprio computador (Node.js 20 ou mais novo; no Windows, o iniciar.bat instala e abre).
+- [Lojas consultadas](https://github.com/RicardoBiazin/KitEscola#lojas): lista das lojas e o que depende de login.
+
+## Contato e autor
+
+- Autor: Ricardo Biazin, RVJV Soluções Corporativas, Florianópolis/SC.
+- [Perfil no LinkedIn](https://www.linkedin.com/in/ricardo-biazin/)
+- [Outras ferramentas gratuitas](https://biazin.com.br/): softwares de código aberto para Windows.

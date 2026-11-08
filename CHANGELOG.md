@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.6 — 2026-11-07
+
+Visibilidade para agentes de IA (GEO).
+
+- `robots.txt` libera os rastreadores de IA conhecidos (GPTBot, ClaudeBot, PerplexityBot, Google-Extended e outros), com `/api/` bloqueado para todos.
+- Novo `/llms.txt` (padrão llmstxt.org): resumo do site, recursos, como rodar no computador e como os preços são consultados.
+- Testes conferem os rastreadores no robots e o conteúdo do llms.txt.
+
 ## 0.9.5 — 2026-11-05
 
 Rodapé com o link "This site is powered by Netlify" e link para o código de conduta, exigidos pelo programa de código aberto da Netlify. Novo `CODE_OF_CONDUCT.md` na raiz.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { CF_BEACON_DATA, CF_BEACON_SRC } from "@/lib/analytics";
 import { DESCRICAO, SITE_URL, TITULO, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -29,6 +30,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }}
         />
         {children}
+        {/* Cloudflare Web Analytics: script comum no HTML (e não next/script) para estar no HTML servido. */}
+        <script defer src={CF_BEACON_SRC} data-cf-beacon={CF_BEACON_DATA} />
       </body>
     </html>
   );

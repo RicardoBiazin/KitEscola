@@ -92,7 +92,9 @@ Uso local: `KITESCOLA_LOCAL=1` desliga a proteção e os limites. O `iniciar.bat
 
 Buscadores (0.9.4): `/sitemap.xml` e `/robots.txt` são gerados no build por `src/app/sitemap.ts` e `src/app/robots.ts`. O title, a description, o canonical, o Open Graph e o JSON-LD (`WebApplication`) ficam em `src/lib/seo.ts`; o teste `tests/unit/seo.test.ts` confere os tamanhos (title até 60, description entre 140 e 160). Página pública nova entra em `PAGINAS_PUBLICAS`.
 
-Pendência conhecida: a CSP ainda tem `script-src 'unsafe-inline'` (o bootstrap do Next.js precisa, sem nonces). Não foi alterada nesta versão.
+Métricas (0.9.7): o layout raiz inclui o beacon do Cloudflare Web Analytics (sem cookies); o token do site é público e fica em `src/lib/analytics.ts`. A CSP em `next.config.ts` libera `https://static.cloudflareinsights.com` (script) e `https://cloudflareinsights.com` (envio). Testes: `tests/unit/analytics.test.ts` e `tests/e2e/beacon.spec.ts`.
+
+Pendência conhecida: a CSP ainda tem `script-src 'unsafe-inline'` (o bootstrap do Next.js precisa, sem nonces).
 
 ## Limitações
 

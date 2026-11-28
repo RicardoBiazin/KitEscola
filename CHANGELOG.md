@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.7 — 2026-11-28
+
+Métricas de visitas sem cookies, pelo Cloudflare Web Analytics.
+
+- O layout raiz inclui o beacon (`<script defer ... data-cf-beacon>`) no HTML de todas as páginas. O token do site é público.
+- A CSP libera `https://static.cloudflareinsights.com` em `script-src` e `https://cloudflareinsights.com` em `connect-src`; nada mais foi aberto.
+- Testes: `tests/unit/analytics.test.ts` (beacon no layout e CSP) e `tests/e2e/beacon.spec.ts` (beacon e cabeçalho no HTML servido, sem violação de CSP no console).
+
 ## 0.9.6 — 2026-11-07
 
 Visibilidade para agentes de IA (GEO).

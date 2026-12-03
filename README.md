@@ -94,6 +94,8 @@ Buscadores (0.9.4): `/sitemap.xml` e `/robots.txt` são gerados no build por `sr
 
 Métricas (0.9.7): o layout raiz inclui o beacon do Cloudflare Web Analytics (sem cookies); o token do site é público e fica em `src/lib/analytics.ts`. A CSP em `next.config.ts` libera `https://static.cloudflareinsights.com` (script) e `https://cloudflareinsights.com` (envio). Testes: `tests/unit/analytics.test.ts` e `tests/e2e/beacon.spec.ts`.
 
+Compartilhamento e site principal (0.9.8): `public/og.png` (1200x630, menos de 300 KB) é a imagem de og:image e twitter:image (cartão `summary_large_image`), declarada em `src/app/layout.tsx` com as constantes de `src/lib/seo.ts`; a URL é absoluta (`https://kitescola.biazin.com.br/og.png`) e o arquivo é público, sem Turnstile. O rodapé tem os links "Mais ferramentas gratuitas" (https://biazin.com.br/) e para a página da ferramenta em biazin.com.br. Testes: `tests/unit/seo.test.ts` e `tests/e2e/compartilhamento.spec.ts`.
+
 Pendência conhecida: a CSP ainda tem `script-src 'unsafe-inline'` (o bootstrap do Next.js precisa, sem nonces).
 
 ## Limitações

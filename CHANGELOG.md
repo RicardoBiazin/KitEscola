@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.8 — 2026-12-03
+
+Imagem de compartilhamento e link para o site principal.
+
+- Nova `public/og.png` (1200x630, PNG leve) com a identidade do KitEscola; o layout raiz declara `og:image` (com largura, altura e texto alternativo) e `twitter:image`, e o cartão do Twitter passa a `summary_large_image`. URL absoluta: `https://kitescola.biazin.com.br/og.png`.
+- Rodapé: links "Mais ferramentas gratuitas" (https://biazin.com.br/) e "KitEscola em biazin.com.br" (https://biazin.com.br/ferramentas/kitescola/). O beacon do Cloudflare segue no HTML.
+- A CSP não mudou (a imagem é do próprio site, `img-src 'self'`) e `/og.png` é servido sem Turnstile, para os robôs de redes sociais.
+- Testes: metadata com og:image/twitter:image e dimensões do PNG em `tests/unit/seo.test.ts`; `tests/e2e/compartilhamento.spec.ts` (metas, `/og.png` 200 `image/png`, links do rodapé).
+
 ## 0.9.7 — 2026-11-28
 
 Métricas de visitas sem cookies, pelo Cloudflare Web Analytics.

@@ -1,24 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CF_BEACON_DATA, CF_BEACON_SRC } from "@/lib/analytics";
-import { DESCRICAO, SITE_URL, TITULO, jsonLd } from "@/lib/seo";
+import { jsonLd, metadataSite } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: TITULO,
-  description: DESCRICAO,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: "/",
-    siteName: "KitEscola",
-    title: TITULO,
-    description: DESCRICAO,
-  },
-  twitter: { card: "summary", title: TITULO, description: DESCRICAO },
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = metadataSite();
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

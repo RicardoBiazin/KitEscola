@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { DESCRICAO, RASTREADORES_IA, SITE_URL, TITULO, jsonLd } from "@/lib/seo";
+import { DESCRICAO, FERRAMENTA_URL, OG_ALT, OG_IMAGEM, RASTREADORES_IA, SITE_PRINCIPAL_URL, SITE_URL, TITULO, jsonLd, metadataSite } from "@/lib/seo";
+import { metadata } from "@/app/layout";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
@@ -47,5 +48,32 @@ describe("SEO", () => {
     expect(d["@type"]).toBe("WebApplication");
     expect(d.inLanguage).toBe("pt-BR");
     expect(d.offers.price).toBe("0");
+  });
+
+  it("layout raiz usa metadataSite", () => {
+    expect(readFileSync("src/app/layout.tsx", "utf8")).toMatch(/export const metadata: Metadata = metadataSite\(\);/);
+  });
+
+  it("metadata tem og:image e twitter:image absolutos (1200x630) e cartão grande", () => {
+    expect(OG_IMAGEM).toBe("https://kitescola.biazin.com.br/og.png");
+    const metadata = metadataSite();
+    const og = metadata.openGraph!.images as { url: string; width: number; height: number; alt: string }[];
+    expect(og[0]).toMatchObject({ url: OG_IMAGEM, width: 1200, height: 630, alt: OG_ALT });
+    const tw = metadata.twitter as { card: string; images: { url: string; alt: string }[] };
+    expect(tw.card).toBe("summary_large_image");
+    expect(tw.images[0]).toMatchObject({ url: OG_IMAGEM, alt: OG_ALT });
+  });
+
+  it("public/og.png é um PNG 1200x630 com menos de 300 KB", () => {
+    const png = readFileSync("public/og.png");
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+    expect(png.length).toBeLessThan(300 * 1024);
+  });
+
+  it("links do site principal apontam para biazin.com.br", () => {
+    expect(SITE_PRINCIPAL_URL).toBe("https://biazin.com.br/");
+    expect(FERRAMENTA_URL).toBe("https://biazin.com.br/ferramentas/kitescola/");
   });
 });

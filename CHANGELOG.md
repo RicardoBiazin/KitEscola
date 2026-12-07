@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.9 — 2026-12-07
+
+Loja nova, Mercado Livre honesto e dependências em dia.
+
+- **Livrarias Curitiba** (VTEX, catálogo legado): livraria com papelaria e material escolar. Frete real por CEP (caderno 10 matérias para 88010-000: R$ 18,70 e frete R$ 6,35, 8 dias úteis). Uma linha em `LOJAS_VTEX`.
+- **Mercado Livre**: `/products/{id}/items` passou a dar 403 para o aplicativo e a API não entrega mais preço, o que fazia a loja aparecer "ok, 0 resultados". Agora, se todos os produtos da busca derem 403, `buscarPelaApi` lança `BloqueioError` e a loja aparece como **bloqueada**. Teste em `tests/unit/lojas-rede.test.ts`.
+- Dependências: Next.js 15.5.28 -> 15.5.29 (corrige 3 avisos moderados de segurança) e `npm audit fix` (cross-spawn, undici, minimatch): de 9 vulnerabilidades para 0. Em dia dentro das faixas: Playwright 1.65.2, vitest 5.1.2, Tailwind 4.3.5, `@netlify/blobs` 11.1.12, lru-cache 11.5.4.
+- Avaliadas e descartadas: Super Pague Menos (pouco estoque de papelaria, não entrega), Lepok (403), Papelaria Universitária (iSET, loja de arte com preços altos), Tilibra Express (marca única), Gimba (atacado B2B).
+- Mantidos: Next.js 15 (16 exige migração), ESLint 9, TypeScript 5.9.
+
 ## 0.9.8 — 2026-12-03
 
 Imagem de compartilhamento e link para o site principal.

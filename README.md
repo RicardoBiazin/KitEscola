@@ -30,6 +30,7 @@ Requer Node.js 20+. Amazon e Mercado Livre usam o **Edge ou Chrome instalado** (
 | Kalunga | HTML | estimado (o cálculo do site exige login) |
 | eFácil | dados da página de busca (Next.js) | estimado (o cálculo exige sessão na plataforma da loja) |
 | Carrefour, Americanas, Atacadão, Ri Happy, PB Kids, Savegnago, Bistek, Giassi | API pública VTEX | **real**, pela simulação de checkout por CEP; o preço regional e a entrega são conferidos por item |
+| Livrarias Curitiba | catálogo público VTEX (livraria com papelaria e material escolar) | **real**, pela simulação de checkout por CEP |
 | Amazon | navegador (só no computador; desligada na Netlify) | estimado |
 | Shopee | **API de afiliados** (`SHOPEE_APP_ID`/`SHOPEE_SECRET`); só aparece com as credenciais | estimado, um por vendedor |
 | Mercado Livre | **API oficial** (catálogo) com `ML_CLIENT_ID`/`ML_CLIENT_SECRET`; sem credenciais, navegador | estimado, com o "frete grátis" informado por anúncio |
@@ -50,6 +51,8 @@ Crie um app em developers.mercadolivre.com.br → *Minhas aplicações*, com o f
 O que o token de aplicativo libera (testado em 25/09/2026):
 - `/products/search`: busca no catálogo, filtrada pela categoria do `domain_discovery`.
 - `/products/{id}/items`: preço por vendedor e frete grátis.
+
+**Atualização de 07/12/2026:** `/products/{id}/items` passou a devolver 403 para este aplicativo (`PA_UNAUTHORIZED_RESULT_FROM_POLICIES`) e `buy_box_winner` vem vazio em `/products/{id}`, ou seja, a API não entrega mais o preço. Quando todos os produtos da busca dão 403, o adaptador lança bloqueio e o Mercado Livre aparece como **bloqueado** (antes mostrava "0 resultados"). A página de busca também pede verificação anti-robô, então a loja segue fora até a Mercado Livre liberar preço para o app.
 
 Continuam bloqueados (403): `/sites/MLB/search`, `/items/{id}` e `/items/{id}/shipping_options`. Por isso o frete do ML segue estimado. A busca cobre só produtos de catálogo; anúncios sem produto de catálogo não aparecem.
 

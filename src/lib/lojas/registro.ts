@@ -20,6 +20,7 @@ export const LOJAS_VTEX: ConfigVtex[] = [
   { id: "savegnago", nome: "Savegnago", host: "www.savegnago.com.br", busca: "intelligent" },
   { id: "bistek", nome: "Bistek", host: "www.bistek.com.br", busca: "intelligent" },
   { id: "giassi", nome: "Giassi", host: "www.giassi.com.br", busca: "intelligent" },
+  { id: "livrariascuritiba", nome: "Livrarias Curitiba", host: "www.livrariascuritiba.com.br", busca: "catalogo" },
 ];
 
 /**

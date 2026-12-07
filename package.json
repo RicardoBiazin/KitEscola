@@ -1,6 +1,6 @@
 {
   "name": "kitescola",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -17,7 +17,7 @@
     "@netlify/blobs": "^11.1.6",
     "cheerio": "^1.2.0",
     "lru-cache": "^11.5.3",
-    "next": "15.5.28",
+    "next": "15.5.29",
     "p-limit": "^7.3.3",
     "playwright-core": "^1.64.1",
     "react": "19.3.1",

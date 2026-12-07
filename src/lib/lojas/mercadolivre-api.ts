@@ -3,7 +3,7 @@
 // Bloqueado para app (403): /sites/MLB/search, /items/{id} e /items/{id}/shipping_options,
 // por isso o frete é estimado, usando o "frete grátis" que a API informa por anúncio.
 import pLimit from "p-limit";
-import { baixarJson } from "../http";
+import { baixarJson, BloqueioError } from "../http";
 import type { Anuncio } from "./tipos";
 
 const API = "https://api.mercadolibre.com";
@@ -95,17 +95,25 @@ export async function buscarPelaApi(termo: string): Promise<Anuncio[]> {
     `${API}/products/search?site_id=MLB&status=active&limit=${PRODUTOS_POR_BUSCA}${filtro}&q=${encodeURIComponent(termo)}`,
     { cabecalhos: cab },
   );
+  let bloqueados = 0;
   const anuncios = await Promise.all(
     (busca.results ?? []).map((p) =>
       limite(async () => {
         try {
           const j = await baixarJson<{ results: ItemCatalogo[] }>(`${API}/products/${p.id}/items?limit=10`, { cabecalhos: cab });
           return anuncioDoProduto(p, j.results ?? []);
-        } catch {
-          return null; // 404 "No winners found" = produto sem vendedor ativo
+        } catch (e) {
+          // 403 = o aplicativo perdeu acesso ao preço (medido em 07/12/2026); 404 = produto sem vendedor ativo.
+          if (e instanceof BloqueioError) bloqueados++;
+          return null;
         }
       }),
     ),
   );
+  // Se todos os produtos deram 403, a API não entrega mais preço: melhor marcar a loja como bloqueada
+  // do que mostrar "0 resultados" como se o produto não existisse.
+  if (bloqueados > 0 && bloqueados === (busca.results ?? []).length) {
+    throw new BloqueioError("API do Mercado Livre não libera mais o preço dos anúncios");
+  }
   return anuncios.filter((a): a is Anuncio => a !== null);
 }

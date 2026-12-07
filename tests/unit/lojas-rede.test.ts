@@ -2,6 +2,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { criarVtex } from "@/lib/lojas/vtex";
+import { buscarPelaApi } from "@/lib/lojas/mercadolivre-api";
+import { BloqueioError } from "@/lib/http";
 import { anunciosShopee, autorizacaoShopee, consultaShopee, criarShopee, freteShopee } from "@/lib/lojas/shopee";
 import type { Oferta } from "@/lib/tipos";
 
@@ -104,5 +106,21 @@ describe("Shopee (API de afiliados)", () => {
     await expect(loja.buscar("tesoura 2")).rejects.toThrow("Shopee: Invalid Authorization Header");
     delete process.env.SHOPEE_APP_ID;
     delete process.env.SHOPEE_SECRET;
+  });
+});
+
+describe("Mercado Livre pela API", () => {
+  it("403 em todos os preços vira bloqueio, não 'zero resultados'", async () => {
+    vi.stubEnv("ML_CLIENT_ID", "id");
+    vi.stubEnv("ML_CLIENT_SECRET", "segredo");
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (u) => {
+      const url = String(u);
+      if (url.includes("/oauth/token")) return new Response(JSON.stringify({ access_token: "t", expires_in: 21600 }));
+      if (url.includes("domain_discovery")) return new Response(JSON.stringify([{ domain_id: "MLB-X" }]));
+      if (url.includes("/products/search")) return new Response(JSON.stringify({ results: [{ id: "MLB1", name: "Caderno A" }, { id: "MLB2", name: "Caderno B" }] }));
+      return new Response("{}", { status: 403 });
+    });
+    await expect(buscarPelaApi("caderno 10 matérias")).rejects.toBeInstanceOf(BloqueioError);
+    vi.unstubAllEnvs();
   });
 });
